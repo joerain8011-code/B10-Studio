@@ -1,0 +1,26 @@
+let ready
+function decode(str){
+ let b=atob(str),bytes=new Uint8Array(b.length)
+ for(let i=0;i<b.length;i++)bytes[i]=b.charCodeAt(i)
+ return bytes
+}
+async function init({wasm,model}){
+ ort.env.wasm.numThreads=1
+ ort.env.wasm.simd=true
+ ort.env.wasm.wasmPaths={'ort-wasm-simd.wasm':URL.createObjectURL(new Blob([decode(wasm)],{type:'application/wasm'}))}
+ return ort.InferenceSession.create(decode(model),{executionProviders:['wasm']})
+}
+self.onmessage=async({data})=>{
+ try{
+  if(!ready)ready=init(data)
+  let session=await ready,n=1024*1024,f=new Float32Array(n*3)
+  for(let i=0;i<n;i++)for(let j=0;j<3;j++)f[j*n+i]=data.pixels[4*i+j]/255-.5
+  let result=await session.run({[session.inputNames[0]]:new ort.Tensor('float32',f,[1,3,1024,1024])})
+  let raw=result[session.outputNames[0]].data,min=Infinity,max=-Infinity
+  for(let v of raw){min=Math.min(min,v);max=Math.max(max,v)}
+  if(!(max-min>.01))throw Error('未找到清晰主体')
+  let mask=new Uint8ClampedArray(n)
+  for(let i=0;i<n;i++)mask[i]=255*(raw[i]-min)/(max-min)
+  self.postMessage({mask},[mask.buffer])
+ }catch(e){self.postMessage({error:String(e)})}
+}

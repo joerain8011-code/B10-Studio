@@ -1,0 +1,29 @@
+<view class="wrap">
+ <view class="row head"><text class="title">痛车试衣间</text><text class="muted">三视图 · 非施工图</text></view>
+ <view class="row">
+  <view xhs:for="{{models}}" xhs:key="id" class="chip {{car===item.id?'active':''}}" data-id="{{item.id}}" bindtap="model">{{item.name}}</view>
+ </view>
+ <view class="row bar">
+  <view class="pair"><view class="tab {{right?'':'on'}}" data-n="0" bindtap="side">左侧</view><view class="tab {{right===1?'on':''}}" data-n="1" bindtap="side">右侧</view><view class="tab {{right===2?'on':''}}" data-n="2" bindtap="side">前盖</view><view class="tab {{right===3?'on':''}}" data-n="3" bindtap="side">车尾</view></view>
+  <view class="pair"><view xhs:for="{{views}}" xhs:key="id" class="tab {{view===item.id?'on':''}}" data-id="{{item.id}}" bindtap="mode">{{item.name}}</view></view>
+ </view>
+ <canvas type="2d" id="wrap" canvas-id="wrap" class="stage" bindtouchstart="start" catchtouchmove="move" bindtouchend="end" bindtouchcancel="end"></canvas>
+ <view class="error" xhs:if="{{error}}" bindtap="onReady">{{error}} · 重试</view>
+ <view class="row bar"><text class="muted">{{hint}}</text><text class="link" bindtap="undo">撤销</text></view>
+ <view class="row"><view xhs:for="{{stickerNames}}" xhs:key="*this" class="chip" data-n="{{index}}" bindtap="sticker">{{item}}</view></view>
+ <view class="row actions"><view class="chip primary" data-kind="base" bindtap="pick">＋ 底图</view><view class="chip" data-kind="art" bindtap="pick">＋ 贴图</view><view class="chip" bindtap="star">＋ 星芒</view><view class="chip black" bindtap="save">导出</view></view>
+ <view class="card">
+  <view class="row"><text class="label">车漆</text><view xhs:for="{{palette}}" xhs:key="*this" data-color="{{item}}" bindtap="paint" class="dot {{color===item?'chosen':''}}" style="background:{{item}}"></view></view>
+  <view class="row words"><input placeholder="输入短句或车号" maxlength="24" value="{{text}}" bindinput="typing" /><text class="tab {{bold?'on':''}}" bindtap="bold">粗体</text><text class="link" bindtap="letter">加文字</text></view>
+ </view>
+ <view class="card" xhs:if="{{layers.length}}">
+  <view class="row"><text class="label">图层</text><text class="muted">选中后在车身上拖动</text><text class="link" xhs:if="{{right&lt;2}}" bindtap="copy">复制到另侧</text></view>
+  <view class="stack"><view xhs:for="{{layers}}" xhs:key="id" class="tab {{item.id===selected?'on':''}}" data-id="{{item.id}}" bindtap="select">{{item.name}}</view></view>
+  <view class="row" xhs:if="{{tintable}}"><text>图案</text><view xhs:for="{{palette}}" xhs:key="*this" class="dot {{tint===item?'chosen':''}}" style="background:{{item}}" data-color="{{item}}" bindtap="recolor"></view></view>
+  <view class="row"><text>宽度</text><slider min="40" max="7500" value="{{size}}" activeColor="#fe3154" block-size="16" data-k="size" bindchanging="adjust" bindchange="done"/><text>{{size}}</text></view>
+  <view class="row"><text>旋转</text><slider min="-180" max="180" value="{{angle}}" activeColor="#fe3154" block-size="16" data-k="angle" bindchanging="adjust" bindchange="done"/><text>{{angle}}°</text></view>
+  <view class="row"><text>不透明度</text><slider min="0" max="100" value="{{opacity}}" activeColor="#fe3154" block-size="16" data-k="opacity" bindchanging="adjust" bindchange="done"/><text>{{opacity}}%</text></view>
+  <view class="row"><view class="chip" bindtap="up">上移</view><view class="chip" bindtap="down">下移</view><view class="chip" bindtap="hide">{{hidden?'显示':'隐藏'}}</view><view class="chip danger" bindtap="remove">删除</view></view>
+ </view>
+ <view class="note">仅在本机临时处理所选图片，离开前请导出。请使用有权使用的素材。车身、车色及开孔为示意，贴膜前请实车复尺。</view>
+</view>

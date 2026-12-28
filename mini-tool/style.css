@@ -1,0 +1,42 @@
+*{box-sizing:border-box}body{margin:0;background:#f5f6fa;color:#202330;font:14px/1.5 system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:calc(env(safe-area-inset-top,0px) + 18px) 14px calc(40px + env(safe-area-inset-bottom,0px))}
+header,nav,.row,.palette,label{display:flex;align-items:center;justify-content:space-between;gap:6px}
+h1{font-size:21px;margin:0}small,p{color:#666f80;font-size:12px}small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}header{margin:8px 0}
+button,input{border:none;font:inherit;color:inherit;border-radius:10px;padding:10px 6px;background:white;min-width:0}
+button{cursor:pointer;font-weight:600;touch-action:manipulation;white-space:nowrap}button:disabled{opacity:.5}button:active{transform:scale(.97)}
+nav button{flex:1}#cars{margin:14px 0 4px}#cars .on,#out{background:#232634;color:white}
+header nav{gap:0;background:#e9ecf3;border-radius:12px;padding:3px}
+header button,.row button{padding:7px 10px;background:transparent;color:#da1b43}
+header nav button{color:#5b6071;font-size:13px}header nav .on{background:white;color:#e91b46}
+canvas{display:block;width:100%;background:#e4e8ee;border-radius:16px;touch-action:none}
+#base,#save{background:#f52a50;color:white}
+article{background:white;border-radius:16px;padding:12px;margin:10px 0}
+.row{margin:5px 0 12px}.row:last-child{margin:0}#word{flex:1;background:#f5f6fa;padding-left:10px}
+.palette{flex:1;margin:0 3px 0 5px;gap:3px}.palette button{border-radius:50%;width:9.2%;max-width:29px;aspect-ratio:1;padding:0;border:1px solid #0001}
+.palette .on{outline:2px solid #ff3155;outline-offset:1px}
+#list{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 14px}
+#list button,article nav button{background:#f4f5f8;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#list .on,#bold.on,#remove,article nav .on{background:#ffedf1;color:#dd2044}
+label{margin:4px 0;font-size:13px}input[type=range]{flex:1;accent-color:#fa2c54;margin:0;padding:6px 0;height:34px}output{min-width:40px;text-align:right}
+#sheet{position:fixed;inset:0;background:#14172488;display:grid;place-items:center;padding:14px;z-index:4}
+#sheet article{width:min(100%,520px);max-height:90vh;overflow:auto}#result{display:block;width:100%;margin:12px 0;background:#e4e8ee;border-radius:10px}#save{width:100%}
+[hidden]{display:none!important}
+@media(min-width:800px){.grid{display:grid;grid-template-columns:1.7fr 1fr;gap:20px}section{position:sticky;top:10px;align-self:start}}
+@media(max-width:355px){button,header nav button{font-size:12px}header nav button{padding:7px}.row button{padding:6px}}
+
+section>header{flex-wrap:wrap}#stickers{margin:9px 0;gap:4px}#stickers button{color:#dd2044;font-size:12px;padding:7px 0}#cars button{font-size:12px;padding-inline:1px}section header nav button{padding-inline:6px} @media(max-width:400px){section header nav button{font-size:12px;padding-inline:4px}}
+
+main{padding-bottom:calc(116px + env(safe-area-inset-bottom))}
+footer{position:fixed;bottom:0;left:0;right:0;background:white;box-shadow:0 -3px 18px #1c293011;padding:6px 12px calc(6px + env(safe-area-inset-bottom));z-index:3}
+footer nav{max-width:650px;margin:auto}footer #cars{margin:5px auto 0}footer button,#patterns button,#picTools button{padding:8px 2px;font-size:13px;background:#f3f5f9}
+#brands .on,#brushes .on,#mini3d{color:#e71945;background:#ffedf1}#patterns,#picTools{margin:8px 0}#modelName{font-size:12px}main>header small{display:none}
+.popup{position:fixed;inset:0;display:grid;place-items:center;background:#12182399;z-index:6;padding:10px}
+.popup article{width:min(100%,560px);max-height:94vh;overflow:auto}
+#pad{background:repeating-conic-gradient(#d9dce3 0 25%,#fff 0 50%) 0 / 22px 22px;width:auto;height:auto;max-width:100%;max-height:45vh;margin:auto;border-radius:0}
+#applyPic{background:#f52a50;color:white;width:100%}#orbit{background:linear-gradient(#edf1f7,#d3dbe7)}
+
+#cars{display:flex;flex-wrap:wrap;gap:4px}#cars button{flex:1 0 22%;padding:6px 0}#brands{gap:3px}#brands button{font-size:12px}main{padding-bottom:calc(145px + env(safe-area-inset-bottom))}#quick{background:#f52a50;color:white}
+
+#picTools{flex-wrap:wrap}#picTools button{min-width:65px;font-size:12px}
+@media(max-width:410px){#cars button{font-size:11px}#cars button[data-car="XpM03"]{flex-basis:27%}#brands button{font-size:11px}#status{max-width:45%}}
+
+#keepPic{background:#f52a50;color:white;width:100%;margin-bottom:6px}#maskTools:not([hidden])+#applyPic{background:#edf0f5;color:#222}#matteMode{border:none;padding:8px;background:#f1f3fa;border-radius:8px;color:#202330}

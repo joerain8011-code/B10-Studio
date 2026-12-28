@@ -1,0 +1,6 @@
+const fs=require('fs')
+const ort=fs.readFileSync('matte/package/dist/ort.wasm.min.js','utf8')
+const wasm=fs.readFileSync('matte/package/dist/ort-wasm-simd.wasm').toString('base64')
+const model=fs.readFileSync('matte/br.onnx').toString('base64')
+const worker=ort+'\n'+fs.readFileSync('matte/inference.txt','utf8')
+fs.writeFileSync('matte/bundle.js','// BRIA RMBG 1.4 (quantized ONNX), non-commercial use. ONNX Runtime Web 1.17.3 (MIT). See credits.txt\nwindow.matteBundle='+JSON.stringify({worker,wasm,model}))
