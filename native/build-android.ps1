@@ -2,7 +2,7 @@
 $jdk='tools/jdk-17.0.2/bin'
 $bt='tools/android-15'
 $api='tools/android-35/android.jar'
-$apk='../自用安装包/WrapStudio-1.1.apk'
+$apk='../自用安装包/JoeRain-Wrap-Studio-1.1.apk'
 function CheckBuild {if($LASTEXITCODE -ne 0){throw "Android build failed $LASTEXITCODE"}}
 & "$jdk/javac.exe" --release 8 -encoding UTF-8 -classpath $api -d classes Studio.java
 CheckBuild

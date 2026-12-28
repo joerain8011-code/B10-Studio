@@ -1,6 +1,6 @@
 *{box-sizing:border-box}body{margin:0;background:#f5f6fa;color:#202330;font:14px/1.5 system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:calc(env(safe-area-inset-top,0px) + 18px) 14px calc(40px + env(safe-area-inset-bottom,0px))}
 header,nav,.row,.palette,label{display:flex;align-items:center;justify-content:space-between;gap:6px}
-h1{font-size:21px;margin:0}small,p{color:#666f80;font-size:12px}small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}header{margin:8px 0}
+h1{font-size:clamp(16px,4.8vw,21px);margin:0;white-space:nowrap}header{flex-wrap:wrap}small,p{color:#666f80;font-size:12px}small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}header{margin:8px 0}
 button,input{border:none;font:inherit;color:inherit;border-radius:10px;padding:10px 6px;background:white;min-width:0}
 button{cursor:pointer;font-weight:600;touch-action:manipulation;white-space:nowrap}button:disabled{opacity:.5}button:active{transform:scale(.97)}
 nav button{flex:1}#cars{margin:14px 0 4px}#cars .on,#out{background:#232634;color:white}

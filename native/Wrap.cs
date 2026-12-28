@@ -7,7 +7,7 @@ using System.Drawing;
 using System.Runtime.InteropServices;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
-[assembly:AssemblyTitle("痛车工作室")]
+[assembly:AssemblyTitle("JoeRain 喷装工坊")]
 [assembly:AssemblyVersion("1.3.0.0")]
 class Wrap {
  static string root=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"WrapStudio");
@@ -16,7 +16,7 @@ class Wrap {
  [DllImport("kernel32",CharSet=CharSet.Unicode)]static extern IntPtr LoadLibrary(string path);
  [DllImport("user32")]static extern bool SetProcessDPIAware();
  static void Fail(string message){
-  if(check)File.WriteAllText(Path.Combine(root,"check.txt"),message);else MessageBox.Show(message,"痛车工作室");
+  if(check)File.WriteAllText(Path.Combine(root,"check.txt"),message);else MessageBox.Show(message,"JoeRain 喷装工坊");
   Environment.ExitCode=1;
  }
  [STAThread] static void Main(string[] args){
@@ -40,7 +40,7 @@ class Wrap {
  }
  [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
  static void Open(){
-  var form=new Form{Text="痛车工作室",Width=1400,Height=930,MinimumSize=new Size(800,590),StartPosition=FormStartPosition.CenterScreen,Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath),BackColor=Color.FromArgb(17,19,24)};
+  var form=new Form{Text="JoeRain 喷装工坊",Width=1400,Height=930,MinimumSize=new Size(800,590),StartPosition=FormStartPosition.CenterScreen,Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath),BackColor=Color.FromArgb(17,19,24)};
   if(check){form.Opacity=0;form.ShowInTaskbar=false;}
   var browser=new WebView2{Dock=DockStyle.Fill};
   form.Controls.Add(browser);
@@ -72,7 +72,7 @@ class Wrap {
     core.Navigate("https://wrap.example/index.html");
    }catch(Exception ex){Fail(ex.ToString());form.Close();}
   };
-  form.FormClosing+=(o,e)=>{if(!check&&MessageBox.Show("关闭后未保存的设计会丢失。确认退出？","痛车工作室",MessageBoxButtons.YesNo)!=DialogResult.Yes)e.Cancel=true;};
+  form.FormClosing+=(o,e)=>{if(!check&&MessageBox.Show("关闭后未保存的设计会丢失。确认退出？","JoeRain 喷装工坊",MessageBoxButtons.YesNo)!=DialogResult.Yes)e.Cancel=true;};
   Application.Run(form);
  }
 }

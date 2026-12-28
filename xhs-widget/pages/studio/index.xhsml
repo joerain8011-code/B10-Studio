@@ -1,5 +1,5 @@
 <view class="wrap">
- <view class="row head"><text class="title">痛车试衣间</text><text class="muted">三视图 · 非施工图</text></view>
+ <view class="row head"><text class="title">JoeRain 喷装工坊</text><text class="muted">三视图 · 非施工图</text></view>
  <view class="row">
   <view xhs:for="{{models}}" xhs:key="id" class="chip {{car===item.id?'active':''}}" data-id="{{item.id}}" bindtap="model">{{item.name}}</view>
  </view>
